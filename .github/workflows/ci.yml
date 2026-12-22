@@ -36,3 +36,9 @@ jobs:
 
         - name: Ensure code is formatted
           run: test -z $(go fmt ./...)
+
+        - name: Install staticcheck
+          run: go install honnef.co/go/tools/cmd/staticcheck@latest
+
+        - name: Use staticcheck to lint the code
+          run: staticcheck ./...
